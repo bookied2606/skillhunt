@@ -2,6 +2,15 @@
 FastAPI Backend for AI-Powered Talent Scouting & Engagement Agent.
 """
 
+import os
+
+os.environ["OPENAI_API_KEY"] = "fake-key-not-needed"
+_crewai_local_root = os.path.join(os.path.dirname(__file__), ".crewai_local")
+os.makedirs(_crewai_local_root, exist_ok=True)
+os.environ.setdefault("LOCALAPPDATA", _crewai_local_root)
+os.environ.setdefault("APPDATA", _crewai_local_root)
+os.environ.setdefault("CREWAI_STORAGE_DIR", "catalyst")
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel

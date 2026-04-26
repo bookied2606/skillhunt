@@ -2,6 +2,8 @@
 CrewAI Tasks for Talent Scouting and Engagement Pipeline.
 """
 
+import json
+
 from crewai import Task
 from crew.agents import talent_scout_agent, engagement_agent
 
@@ -23,20 +25,25 @@ def create_scout_task(jd_text: str) -> Task:
     )
 
 
-def create_engagement_task(candidates: list) -> Task:
+def create_engagement_task(candidates: list[dict]) -> Task:
     """
     Create an engagement task to simulate conversations and score interest.
     
     Args:
-        candidates: List of top 5 candidates from scout task
+        candidates: Top candidates from the scout stage
     
     Returns:
         Task instance
     """
-    candidates_str = str(candidates)
-    
+    candidates_payload = json.dumps(candidates, ensure_ascii=True)
+
     return Task(
-        description=f"For each of the top 5 candidates provided, simulate a natural conversation and score their interest level. Candidates: {candidates_str}",
+        description=(
+            "Given this exact top-5 candidate list, simulate a natural outreach "
+            "conversation for each candidate and score their interest level. "
+            "Return JSON only.\n"
+            f"Candidates: {candidates_payload}"
+        ),
         expected_output="All 5 candidates with their conversation transcripts and interest scores",
         agent=engagement_agent
     )

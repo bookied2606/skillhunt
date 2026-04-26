@@ -4,21 +4,21 @@ CrewAI Agents for Talent Scouting and Engagement.
 
 import os
 from crewai import Agent
-from crewai_tools import tool
-from langchain_google_genai import ChatGoogleGenerativeAI
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from tools.jd_parser import parse_job_description
 from tools.candidate_matcher import match_candidates
 from tools.conversation_simulator import simulate_conversation
 from tools.interest_scorer import score_candidate_interest
 
-
-# Configure Gemini LLM for CrewAI
-gemini_llm = ChatGoogleGenerativeAI(
-    model="gemini-1.5-flash",
-    google_api_key=os.getenv("GOOGLE_API_KEY"),
-    temperature=0.7,
-    convert_system_message_to_human=True
-)
+# CrewAI accepts a model string for LLM selection.
+_gemini_model_name = os.getenv("GEMINI_MODEL", "gemini-2.0-flash-001")
+if _gemini_model_name.startswith("gemini/"):
+    gemini_llm = _gemini_model_name
+else:
+    gemini_llm = f"gemini/{_gemini_model_name}"
 
 
 # Agent 1: Talent Scout Agent

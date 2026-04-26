@@ -6,12 +6,17 @@ import json
 import os
 import re
 import google.generativeai as genai
+from dotenv import load_dotenv
 from crewai.tools import tool
 
+load_dotenv()
 
 # Configure Gemini API
-genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
-model = genai.GenerativeModel("gemini-1.5-flash")
+genai.configure(api_key=os.getenv("GOOGLE_API_KEY"), transport="rest")
+_model_name = os.getenv("GEMINI_MODEL", "gemini-2.0-flash-001")
+if "/" in _model_name:
+    _model_name = _model_name.split("/", 1)[1]
+model = genai.GenerativeModel(_model_name)
 
 
 def format_conversation(conversation: list) -> str:
